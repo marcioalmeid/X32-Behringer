@@ -136,11 +136,12 @@ MSG				wMsg;				// Windows msg event
 OPENFILENAME	ofn;       			// common dialog box structure
 BROWSEINFO 		bi;					// Windows Shell structure
 ITEMIDLIST 		*pidl;				// dir item list
-unsigned int	smplstep;			// progress bar update
-int 			GUI = 1;			// Windows GUI of = 1
-int 			Silent = 0;			// Silent mode if = 1 (command line mode only)
 
 #endif
+//
+int 			GUI = 1;			// aim for GUI mode (Windows only; on other platforms use -g 0)
+int 			Silent = 0;			// Silent mode if = 1 (command line mode only)
+unsigned int	smplstep;			// progress bar update (Windows only)
 //
 #define NLINES	6					// number of active lines of the window
 #define LINEHI	25					// window line size
@@ -1020,10 +1021,12 @@ FILE			*Sfile;
 				n = 4 * op;
 				for (k = 0; k < src_samples; k += op) {
 			        if (k % smplstep == 0) {
+#if defined(_WIN32)
 			        	SendMessage(hwndProg, PBM_STEPIT, 0, 0);
 			        	PeekMessage(&wMsg, NULL, 0, 0, PM_REMOVE);
 						TranslateMessage(&wMsg);
 						DispatchMessage(&wMsg);
+#endif
 			        }
 			        // read op 32bit source samples at a time
 					fread(sdata, n8_16_32 * n, 1, Sfile);
@@ -1039,10 +1042,12 @@ FILE			*Sfile;
 			case 3:									// generate 24bit samples
 				for (k = 0; k < src_samples; k += op) {
 			        if (k % smplstep == 0) {
+#if defined(_WIN32)
 			        	SendMessage(hwndProg, PBM_STEPIT, 0, 0);
 			        	PeekMessage(&wMsg, NULL, 0, 0, PM_REMOVE);
 						TranslateMessage(&wMsg);
 						DispatchMessage(&wMsg);
+#endif
 			        }
 					// read op 32bit source samples at a time
 					fread(sdata, n8_16_32 * 4 * op, 1, Sfile);
@@ -1060,10 +1065,12 @@ FILE			*Sfile;
 			case 2:									// generate 16bit samples
 				for (k = 0; k < src_samples; k += op) {
 			        if (k % smplstep == 0) {
+#if defined(_WIN32)
 			        	SendMessage(hwndProg, PBM_STEPIT, 0, 0);
 			        	PeekMessage(&wMsg, NULL, 0, 0, PM_REMOVE);
 						TranslateMessage(&wMsg);
 						DispatchMessage(&wMsg);
+#endif
 			        }
 			        // read op 32bit source samples at a time
 					fread(sdata, n8_16_32 * 4 * op, 1, Sfile);
@@ -1081,10 +1088,12 @@ FILE			*Sfile;
 				// want to know how bad it is on 8 bits? :)
 				for (k = 0; k < src_samples; k += op) {
 			        if (k % smplstep == 0) {
+#if defined(_WIN32)
 			        	SendMessage(hwndProg, PBM_STEPIT, 0, 0);
 			        	PeekMessage(&wMsg, NULL, 0, 0, PM_REMOVE);
 						TranslateMessage(&wMsg);
 						DispatchMessage(&wMsg);
+#endif
 			        }
 			        // read op 32bit source samples at a time
 					fread(sdata, n8_16_32 * 4 * op, 1, Sfile);

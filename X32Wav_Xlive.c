@@ -512,7 +512,7 @@ int main(int argc, char **argv) {
 		ShowWindow(GetConsoleWindow(), SW_HIDE); // Hide console window
 		wWinMain(hInstance, hPrevInstance, pCmdLine, nCmdFile);
 #else
-		prinft("GUI mode not supported outside of WIndows\n");
+		printf("GUI mode not supported outside of WIndows\n");
 #endif
 		return 0;
 	}
